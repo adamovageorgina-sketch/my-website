@@ -1,0 +1,814 @@
+{% extends "base.html" %}
+{% block title %}Программа — Дьогур{% endblock %}
+
+{% block content %}
+
+<style>
+/* ==========================
+   ПРОГРАММА — ДЬОГУР
+========================== */
+
+.program-page {
+    --aqua: #b5f0d9;
+    --deep: #102f3b;
+    --mint: #b7e9d8;
+    --lime: #b5f0d9;
+    --cream: #f3f0e7;
+    --ink: #ffffff;
+    background: linear-gradient(125deg, #102f3b 0%, #14535a 52%, #163e46 100%);
+    color: var(--ink);
+    overflow: hidden;
+}
+
+.program-page * {
+    box-sizing: border-box;
+}
+
+.program-page h1,
+.program-page h2,
+.program-page h3,
+.program-page p {
+    margin-top: 0;
+}
+
+.program-page a {
+    text-decoration: none;
+}
+
+/* ПЕРВЫЙ ЭКРАН */
+
+.program-hero {
+    min-height: 590px;
+    padding: 100px 8% 85px;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 72% 40%, rgba(76,177,168,.55), transparent 36%),
+        radial-gradient(ellipse at 85% 85%, rgba(239,174,103,.28), transparent 30%),
+        linear-gradient(125deg, #102f3b 0%, #14535a 52%, #163e46 100%);
+    color: white;
+}
+
+.program-hero::before {
+    content: "";
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    border: 1px solid rgba(190,244,231,.18);
+    border-radius: 50%;
+    right: -100px;
+    top: -150px;
+    box-shadow: 0 0 0 35px rgba(190,244,231,.04),
+                0 0 0 75px rgba(190,244,231,.025);
+}
+
+.program-hero-inner {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    align-items: center;
+    gap: 55px;
+    position: relative;
+    z-index: 1;
+}
+
+.program-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 15px;
+    border: 1px solid rgba(255,255,255,.5);
+    border-radius: 30px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.program-eyebrow span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--lime);
+}
+
+.program-hero h1 {
+    font-size: clamp(48px, 6vw, 82px);
+    line-height: .99;
+    letter-spacing: -3px;
+    margin-bottom: 25px;
+    color: #ffffff;
+}
+
+.program-hero h1 em {
+    color: var(--lime);
+    font-family: Georgia, serif;
+    font-weight: 400;
+}
+
+.program-hero p {
+    max-width: 420px;
+    line-height: 1.7;
+    color: rgba(255,255,255,.85);
+    font-size: 16px;
+}
+
+.program-hero-photo {
+    height: 390px;
+    position: relative;
+}
+
+.program-hero-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 48% 48% 25px 25px;
+    border: 7px solid rgba(255,255,255,.8);
+    transform: rotate(2deg);
+    box-shadow: 0 25px 60px rgba(0,0,0,.35);
+}
+
+.hero-sticker {
+    position: absolute;
+    right: -15px;
+    bottom: 20px;
+    background: var(--lime);
+    color: var(--deep);
+    padding: 18px 22px;
+    border-radius: 18px;
+    transform: rotate(-5deg);
+    font-weight: 800;
+    box-shadow: 0 10px 25px #0002;
+}
+
+/* НАПРАВЛЕНИЯ */
+
+.program-directions {
+    padding: 95px 8%;
+    max-width: 1400px;
+    margin: auto;
+    background: linear-gradient(125deg, #102f3b 0%, #14535a 52%, #163e46 100%);
+    color: #ffffff;
+}
+
+.program-section-label {
+    color: var(--aqua);
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.program-section-title {
+    font-size: clamp(34px, 4vw, 53px);
+    line-height: 1.08;
+    letter-spacing: -1.5px;
+    max-width: 650px;
+    margin-bottom: 45px;
+    color: #ffffff;
+}
+
+.program-section-title em {
+    color: var(--aqua);
+    font-family: Georgia, serif;
+    font-weight: 400;
+}
+
+.direction-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+}
+
+.direction-card {
+    padding: 27px 23px;
+    min-height: 245px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, .10);
+    border: 1px solid rgba(255, 255, 255, .25);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #ffffff;
+    transition: .3s ease;
+}
+
+.direction-card:hover {
+    transform: translateY(-9px);
+    background: rgba(255, 255, 255, .16);
+    box-shadow: 0 18px 35px rgba(0, 0, 0, .35);
+}
+
+.direction-number {
+    font-size: 12px;
+    color: #b8e8d9;
+    font-weight: 800;
+}
+
+.direction-icon {
+    font-size: 34px;
+    margin: 25px 0 18px;
+}
+
+.direction-card h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.direction-card p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, .82);
+    margin-bottom: 0;
+}
+
+/* РАСПИСАНИЕ */
+
+.program-day {
+    background: linear-gradient(125deg, #102f3b 0%, #14535a 52%, #163e46 100%);
+    color: #ffffff;
+    padding: 95px 8%;
+    position: relative;
+}
+
+.program-day-inner {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.day-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 30px;
+    margin-bottom: 45px;
+}
+
+.day-heading p {
+    max-width: 350px;
+    color: rgba(255, 255, 255, .78);
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.day-list {
+    border-top: 1px solid rgba(255, 255, 255, .22);
+}
+
+.day-item {
+    display: grid;
+    grid-template-columns: 120px 1fr 40px;
+    gap: 25px;
+    align-items: center;
+    padding: 23px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, .22);
+    transition: .25s;
+}
+
+.day-item:hover {
+    padding-left: 22px;
+    background: rgba(255, 255, 255, .08);
+}
+
+.day-time {
+    color: #b8e8d9;
+    font-weight: 800;
+    font-size: 15px;
+}
+
+.day-item h3 {
+    font-size: 19px;
+    margin-bottom: 5px;
+    color: #ffffff;
+}
+
+.day-item p {
+    color: rgba(255, 255, 255, .75);
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+.day-symbol {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, .14);
+    border: 1px solid rgba(255, 255, 255, .35);
+    color: var(--aqua);
+}
+
+/* ФОТОСЛАЙДЕР */
+
+.program-gallery {
+    padding: 100px 0;
+    background: linear-gradient(125deg, #102f3b 0%, #14535a 52%, #163e46 100%);
+    color: white;
+}
+
+.program-gallery-heading {
+    max-width: 1200px;
+    margin: 0 auto 40px;
+    padding: 0 8%;
+}
+
+.program-gallery-heading .program-section-label {
+    color: var(--lime);
+}
+
+.program-gallery-heading .program-section-title em {
+    color: var(--lime);
+}
+
+.gallery-track {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    padding: 15px 8% 30px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--mint) transparent;
+}
+
+.gallery-track img {
+    flex: 0 0 290px;
+    width: 290px;
+    height: 340px;
+    object-fit: cover;
+    border-radius: 20px;
+    scroll-snap-align: center;
+    transition: .35s;
+}
+
+.gallery-track img:nth-child(even) {
+    transform: translateY(18px);
+}
+
+.gallery-track img:hover {
+    transform: translateY(-5px) rotate(-1deg);
+}
+
+.gallery-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.gallery-controls button {
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(255,255,255,.5);
+    background: transparent;
+    color: white;
+    border-radius: 50%;
+    font-size: 23px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.gallery-controls button:hover {
+    background: var(--lime);
+    color: var(--deep);
+}
+
+/* ФИНАЛЬНЫЙ ЭКРАН */
+
+.program-final {
+    padding: 100px 8%;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at 72% 40%, rgba(76,177,168,.55), transparent 36%),
+        radial-gradient(ellipse at 85% 85%, rgba(239,174,103,.28), transparent 30%),
+        linear-gradient(125deg, #102f3b 0%, #14535a 52%, #163e46 100%);
+    color: #ffffff;
+}
+
+.program-final h2 {
+    font-size: clamp(36px, 5vw, 62px);
+    line-height: 1.08;
+    max-width: 750px;
+    margin: 0 auto 20px;
+    color: #ffffff;
+}
+
+.program-final h2 em {
+    color: var(--aqua);
+    font-family: Georgia, serif;
+    font-weight: 400;
+}
+
+.program-final p {
+    color: rgba(255, 255, 255, .82);
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.program-button {
+    display: inline-block;
+    padding: 16px 27px;
+    background: linear-gradient(100deg, #fff0b7, #a8f0df);
+    color: #123f40;
+    border-radius: 40px;
+    font-weight: 800;
+    transition: .25s;
+    box-shadow: 0 0 28px rgba(154, 240, 221, .25);
+}
+
+.program-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 38px rgba(154, 240, 221, .5);
+}
+
+/* АНИМАЦИИ */
+
+.program-page .reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity .7s ease, transform .7s ease;
+}
+
+.program-page .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* АДАПТИВНОСТЬ */
+
+@media (max-width: 850px) {
+    .program-hero-inner {
+        grid-template-columns: 1fr;
+    }
+
+    .program-hero-photo {
+        height: 330px;
+    }
+
+    .direction-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .day-heading {
+        display: block;
+    }
+}
+
+@media (max-width: 550px) {
+    .program-hero {
+        padding: 75px 6% 60px;
+    }
+
+    .program-hero h1 {
+        font-size: 49px;
+    }
+
+    .program-directions,
+    .program-day {
+        padding: 65px 6%;
+    }
+
+    .direction-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .day-item {
+        grid-template-columns: 75px 1fr;
+        gap: 12px;
+    }
+
+    .day-symbol {
+        display: none;
+    }
+
+    .gallery-track img {
+        flex-basis: 245px;
+        width: 245px;
+        height: 290px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .program-page *,
+    .program-page *::before,
+    .program-page *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ===== ШАПКА И ПОДВАЛ В ЦВЕТ СЛАЙДЕРА ===== */
+html, body {
+    background: #102f3b !important;
+}
+header, .header, .site-header, .navbar, #header, .top-header {
+    background: linear-gradient(125deg, #102f3b 0%, #14535a 52%, #163e46 100%) !important;
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.15) !important;
+}
+header *, .header *, .site-header *, .navbar *, #header * {
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.65) !important;
+}
+header small, .header small, .site-header small,
+header .subtitle, .header .subtitle {
+    color: rgba(255, 255, 255, 0.72) !important;
+}
+header a, .header a, .site-header a, .navbar a {
+    background: transparent !important;
+}
+header a:hover, .header a:hover, .site-header a:hover, .navbar a:hover {
+    background: rgba(255, 255, 255, 0.14) !important;
+}
+footer, .footer, .site-footer, #footer, .bottom-footer {
+    background: linear-gradient(125deg, #102f3b 0%, #14535a 52%, #163e46 100%) !important;
+    color: #ffffff !important;
+    margin-top: 0 !important;
+    border-color: rgba(255, 255, 255, 0.15) !important;
+}
+footer *, .footer *, .site-footer *, #footer * {
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.45) !important;
+}
+footer small, .footer small, .site-footer small {
+    color: rgba(255, 255, 255, 0.65) !important;
+}
+main, .main, #main, .page-wrapper {
+    background: transparent !important;
+}
+</style>
+
+<div class="program-page">
+
+    <!-- ПЕРВЫЙ ЭКРАН -->
+    <section class="program-hero">
+        <div class="program-hero-inner">
+
+            <div class="reveal">
+                <div class="program-eyebrow">
+                    <span></span> НАШЕ ЛЕТО В ДЕЙСТВИИ
+                </div>
+
+                <h1>
+                    Не просто<br>
+                    занятия.<br>
+                    <em>Открытия.</em>
+                </h1>
+
+                <p>
+                    Каждый день — новая идея, маленькое приключение,
+                    интересные задачи и люди, с которыми хочется
+                    создавать что-то настоящее.
+                </p>
+            </div>
+
+            <div class="program-hero-photo reveal">
+                <img src="{{ url_for('static', filename='images/camp3.webp') }}"
+                     alt="Участники летнего лагеря">
+                <div class="hero-sticker">
+                    ☀ Лето начинается здесь
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- НАПРАВЛЕНИЯ -->
+    <section class="program-directions">
+
+        <div class="program-section-label reveal">
+            ЧЕТЫРЕ МИРА ДЬОГУРА
+        </div>
+
+        <h2 class="program-section-title reveal">
+            У каждого дня<br>
+            есть своё <em>открытие.</em>
+        </h2>
+
+        <div class="direction-grid">
+
+            <article class="direction-card reveal">
+                <div class="direction-number">01 / ИССЛЕДОВАНИЕ</div>
+                <div class="direction-icon">🔎</div>
+                <h3>Задавать вопросы</h3>
+                <p>Наблюдаем, исследуем, экспериментируем и ищем необычные ответы.</p>
+            </article>
+
+            <article class="direction-card reveal">
+                <div class="direction-number">02 / ТВОРЧЕСТВО</div>
+                <div class="direction-icon">🎨</div>
+                <h3>Создавать новое</h3>
+                <p>Придумываем идеи, работаем руками и превращаем фантазию в проекты.</p>
+            </article>
+
+            <article class="direction-card reveal">
+                <div class="direction-number">03 / КОМАНДА</div>
+                <div class="direction-icon">🤝</div>
+                <h3>Действовать вместе</h3>
+                <p>Обсуждаем, договариваемся, распределяем роли и поддерживаем друг друга.</p>
+            </article>
+
+            <article class="direction-card reveal">
+                <div class="direction-number">04 / ПРИРОДА</div>
+                <div class="direction-icon">🌿</div>
+                <h3>Открывать вокруг</h3>
+                <p>Проводим время на свежем воздухе, замечаем детали и узнаём мир.</p>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- ОДИН ДЕНЬ -->
+    <section class="program-day" id="day">
+        <div class="program-day-inner">
+
+            <div class="day-heading reveal">
+                <div>
+                    <div class="program-section-label">
+                        РИТМ НАШЕГО ЛЕТА
+                    </div>
+                    <h2 class="program-section-title">
+                        Один день.<br>
+                        <em>Тысяча впечатлений.</em>
+                    </h2>
+                </div>
+
+                <p>
+                    Примерный ритм дня: время для общения,
+                    новых знаний, творчества, отдыха и общих открытий.
+                </p>
+            </div>
+            <div class="day-list">
+
+                <div class="day-item reveal">
+                    <div class="day-time">09:00</div>
+                    <div>
+                        <h3>Доброе утро, команда!</h3>
+                        <p>Встречаемся, общаемся и настраиваемся на день.</p>
+                    </div>
+                    <div class="day-symbol">☀</div>
+                </div>
+
+                <div class="day-item reveal">
+                    <div class="day-time">10:00</div>
+                    <div>
+                        <h3>Время открытий</h3>
+                        <p>Исследования, познавательные занятия и эксперименты.</p>
+                    </div>
+                    <div class="day-symbol">✦</div>
+                </div>
+
+                <div class="day-item reveal">
+                    <div class="day-time">12:00</div>
+                    <div>
+                        <h3>Большая перемена</h3>
+                        <p>Общение, прогулки и время на свежем воздухе.</p>
+                    </div>
+                    <div class="day-symbol">🌿</div>
+                </div>
+
+                <div class="day-item reveal">
+                    <div class="day-time">13:00</div>
+                    <div>
+                        <h3>Мастерская идей</h3>
+                        <p>Творческие задания и командные проекты.</p>
+                    </div>
+                    <div class="day-symbol">✎</div>
+                </div>
+
+                <div class="day-item reveal">
+                    <div class="day-time">15:00</div>
+                    <div>
+                        <h3>Время команды</h3>
+                        <p>Игры, совместные активности и новые знакомства.</p>
+                    </div>
+                    <div class="day-symbol">♡</div>
+                </div>
+
+                <div class="day-item reveal">
+                    <div class="day-time">16:00</div>
+                    <div>
+                        <h3>Итоги дня</h3>
+                        <p>Делимся впечатлениями и сохраняем лучшие моменты.</p>
+                    </div>
+                    <div class="day-symbol">✧</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ФОТОГАЛЕРЕЯ -->
+    <section class="program-gallery">
+
+        <div class="program-gallery-heading reveal">
+            <div class="program-section-label">
+                ТАК ПРОХОДИТ НАШЕ ЛЕТО
+            </div>
+
+            <h2 class="program-section-title">
+                Не расскажем —<br>
+                <em>покажем.</em>
+            </h2>
+        </div>
+
+        <div class="gallery-track" id="programGallery">
+
+            {% for i in range(1, 13) %}
+            <img
+                src="{{ url_for('static', filename='images/gallery' ~ i ~ '.jpg') }}"
+                alt="Момент из жизни лагеря Дьогур"
+                loading="lazy">
+            {% endfor %}
+
+        </div>
+
+        <div class="gallery-controls">
+            <button type="button" id="galleryPrev" aria-label="Предыдущие фотографии">‹</button>
+            <button type="button" id="galleryNext" aria-label="Следующие фотографии">›</button>
+        </div>
+
+    </section>
+
+    <!-- ФИНАЛ -->
+    <section class="program-final reveal">
+
+        <div class="program-section-label">
+            ТВОЯ ИСТОРИЯ МОЖЕТ НАЧАТЬСЯ ЗДЕСЬ
+        </div>
+
+        <h2>
+            А вдруг это лето<br>
+            станет <em>особенным?</em>
+        </h2>
+
+        <p>
+            Новые впечатления, интересные занятия и истории,<br>
+            которые захочется вспоминать снова.
+        </p>
+
+        <a href="{{ url_for('apply') }}" class="program-button">
+            Подать заявку ↗
+        </a>
+
+    </section>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Появление блоков при прокрутке
+    const revealItems = document.querySelectorAll(
+        ".program-page .reveal"
+    );
+
+    if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.12
+        });
+
+        revealItems.forEach(function(item) {
+            observer.observe(item);
+        });
+    } else {
+        revealItems.forEach(function(item) {
+            item.classList.add("visible");
+        });
+    }
+
+    // Фотослайдер
+    const gallery = document.getElementById("programGallery");
+    const next = document.getElementById("galleryNext");
+    const prev = document.getElementById("galleryPrev");
+
+    if (gallery && next && prev) {
+
+        next.addEventListener("click", function() {
+            gallery.scrollBy({
+                left: 310,
+                behavior: "smooth"
+            });
+        });
+
+        prev.addEventListener("click", function() {
+            gallery.scrollBy({
+                left: -310,
+                behavior: "smooth"
+            });
+        });
+
+    }
+
+});
+</script>
+
+{% endblock %}

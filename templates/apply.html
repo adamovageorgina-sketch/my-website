@@ -1,0 +1,380 @@
+{% extends "base.html" %}
+{% block title %}Заявка — Дьогур{% endblock %}
+{% block content %}
+
+<style>
+  :root{
+    --teal-1: #11474a;
+    --teal-2: #175759;
+    --teal-3: #216c68;
+    --line: rgba(168, 230, 207, .24);
+    --text: #ffffff;
+    --muted: rgba(220, 242, 234, .78);
+  }
+
+  /* ===== ФОН КАК НА СТРАНИЦЕ ПРЕПОДАВАТЕЛЕЙ ===== */
+  html, body{
+    background: var(--teal-1) !important;
+    color: var(--text) !important;
+  }
+
+  /* Шапка в тон другим страницам (тёмно-бирюзовая, не белая) */
+  header,
+  .header,
+  .site-header,
+  .navbar{
+    background: #175759 !important;
+    border-bottom: 1px solid rgba(255,255,255,.12) !important;
+  }
+  header *,
+  .header *,
+  .site-header *,
+  .navbar *{
+    color: var(--text) !important;
+  }
+  header .button,
+  header button,
+  .header .button,
+  .site-header .button{
+    background: transparent !important;
+    border: 1px solid rgba(255,255,255,.4) !important;
+    color: #fff !important;
+  }
+
+  /* ===== СЕКЦИЯ ФОРМЫ ===== */
+  .form-section{
+    position: relative;
+    width: 100%;
+    min-height: calc(100vh - 88px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 72px 20px;
+    background-color: var(--teal-2);
+    background-image:
+      radial-gradient(1000px 700px at 82% 16%, rgba(48, 155, 146, .6), transparent 60%),
+      linear-gradient(120deg, #11474a 0%, #175759 50%, #216c68 100%) !important;
+  }
+
+  /* ===== КАРТОЧКА ФОРМЫ (В ТОМ ЖЕ БИРЮЗОВОМ ТОНЕ, НЕ ЧЁРНАЯ) ===== */
+  .application-form{
+    position: relative;
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 42px 38px 38px;
+    background: rgba(22, 82, 84, .55);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    box-shadow:
+      0 28px 70px -24px rgba(0, 0, 0, .45),
+      0 8px 24px -10px rgba(0, 0, 0, .25),
+      inset 0 1px 0 rgba(255, 255, 255, .1);
+    animation: cardIn .85s cubic-bezier(.2, .7, .2, 1) both;
+  }
+  @keyframes cardIn{
+    from { opacity: 0; transform: translateY(28px) scale(.98); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .application-form::before{
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: 28px;
+    padding: 1.5px;
+    background: linear-gradient(135deg, rgba(168,230,207,.7), rgba(168,230,207,.15), rgba(168,230,207,.5));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: .35;
+    transition: opacity .45s ease;
+    pointer-events: none;
+  }
+  .application-form:hover::before{ opacity: 1; }
+
+  /* ===== ЗАГОЛОВОК ===== */
+  .form-intro{ margin-bottom: 28px; }
+  .form-intro h2{
+    margin: 0 0 8px;
+    font-size: clamp(24px, 3vw, 32px);
+    color: var(--text);
+    letter-spacing: -.02em;
+  }
+  .form-intro p{
+    margin: 0;
+    color: var(--muted);
+    font-size: 14.5px;
+  }
+  .form-intro::after{
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    margin-top: 16px;
+    border-radius: 3px;
+    background: #a8e6cf;
+    animation: growLine .9s .25s ease both;
+    transform-origin: left;
+  }
+  @keyframes growLine{
+    from { transform: scaleX(0); opacity: 0; }
+    to   { transform: scaleX(1); opacity: 1; }
+  }
+
+  /* ===== ПОЛЯ ===== */
+  .application-form label{
+    display: block;
+    margin-bottom: 18px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #d7efe7;
+    letter-spacing: .01em;
+    transition: color .25s ease, transform .25s ease;
+    animation: fieldIn .55s cubic-bezier(.2, .7, .2, 1) both;
+  }
+  .application-form label:nth-of-type(1){ animation-delay: .08s; }
+  .application-form label:nth-of-type(2){ animation-delay: .14s; }
+  .application-form label:nth-of-type(3){ animation-delay: .20s; }
+  .application-form label:nth-of-type(4){ animation-delay: .26s; }
+  .application-form label:nth-of-type(5){ animation-delay: .32s; }
+  .application-form label:nth-of-type(6){ animation-delay: .38s; }
+  .application-form label:focus-within{
+    color: #a8e6cf;
+    transform: translateX(2px);
+  }
+  @keyframes fieldIn{
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .application-form input,
+  .application-form textarea{
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 14px 16px;
+    font: inherit;
+    font-size: 15px;
+    color: #ffffff;
+    background: rgba(15, 62, 65, .45);
+    border: 1.5px solid rgba(168, 230, 207, .28);
+    border-radius: 14px;
+    outline: none;
+    transition:
+      border-color .25s ease,
+      box-shadow .25s ease,
+      background .25s ease,
+      transform .25s cubic-bezier(.2, .7, .2, 1);
+  }
+  .application-form textarea{
+    resize: vertical;
+    min-height: 110px;
+  }
+  .application-form input::placeholder,
+  .application-form textarea::placeholder{
+    color: rgba(220, 242, 234, .48);
+  }
+  .application-form input:hover,
+  .application-form textarea:hover{
+    border-color: rgba(168, 230, 207, .55);
+    background: rgba(15, 62, 65, .65);
+  }
+  .application-form input:focus,
+  .application-form textarea:focus{
+    border-color: #a8e6cf;
+    background: rgba(15, 62, 65, .8);
+    box-shadow:
+      0 0 0 4px rgba(168, 230, 207, .18),
+      0 10px 26px -12px rgba(168, 230, 207, .45);
+    transform: translateY(-1px);
+  }
+  .application-form input:valid:not(:placeholder-shown){
+    border-color: rgba(168, 230, 207, .7);
+  }
+
+  /* ===== ПРИМЕЧАНИЕ ===== */
+  .privacy-note{
+    margin: 6px 0 24px;
+    padding: 13px 15px;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--muted);
+    background: rgba(168, 230, 207, .08);
+    border: 1px dashed rgba(168, 230, 207, .32);
+    border-radius: 12px;
+    animation: fieldIn .55s .44s cubic-bezier(.2, .7, .2, 1) both;
+  }
+
+  /* ===== КНОПКА ===== */
+  .application-form button{
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 28px;
+    font-size: 15px;
+    font-weight: 700;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    color: #11474a;
+    background: #a8e6cf;
+    box-shadow:
+      0 16px 34px -14px rgba(168, 230, 207, .65),
+      inset 0 1px 0 rgba(255, 255, 255, .55);
+    transition:
+      transform .25s cubic-bezier(.2, .7, .2, 1),
+      box-shadow .3s ease,
+      background-color .25s ease;
+    overflow: hidden;
+    animation: fieldIn .55s .5s cubic-bezier(.2, .7, .2, 1) both;
+  }
+  .application-form button span{
+    display: inline-block;
+    transition: transform .3s cubic-bezier(.2, .7, .2, 1);
+  }
+  .application-form button:hover{
+    transform: translateY(-2px);
+    background: #b9eed8;
+    box-shadow:
+      0 22px 42px -14px rgba(168, 230, 207, .8),
+      0 0 0 4px rgba(168, 230, 207, .18);
+  }
+  .application-form button:hover span{
+    transform: translate(4px, -4px) rotate(8deg);
+  }
+  .application-form button:active{
+    transform: translateY(0) scale(.98);
+  }
+  .application-form button::after{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -40%;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .55), transparent);
+    transform: skewX(-20deg);
+    animation: shine 3.2s ease-in-out infinite;
+  }
+  @keyframes shine{
+    0%, 60% { left: -40%; }
+    100%    { left: 120%; }
+  }
+
+  /* ===== ФУТЕР: ТОТ ЖЕ БИРЮЗОВЫЙ ТОН, БЕЗ ЗЕЛЁНОГО/БЕЛОГО, ТОЛЬКО 3 НИЖНИЕ СТРОКИ ===== */
+  footer,
+  .footer,
+  .site-footer{
+    background: linear-gradient(120deg, #11474a 0%, #175759 100%) !important;
+    background-color: #134d50 !important;
+    border-top: 1px solid rgba(255, 255, 255, .12) !important;
+    color: var(--muted) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Скрываем весь верх футера (лого, слоган, ссылку) */
+  footer .footer-top,
+  footer .footer-main,
+  footer .footer-content,
+  footer .footer-grid,
+  footer .footer-brand,
+  footer .footer-logo,
+  footer .footer-slogan,
+  footer .footer-cta,
+  footer .footer-cta-link,
+  footer > .container > *:not(.footer-bottom):not(:last-child),
+  footer .footer-inner > *:not(.footer-bottom):not(:last-child),
+  footer .footer-wrap > *:not(.footer-bottom):not(:last-child){
+    display: none !important;
+  }
+
+  /* Оставляем только нижнюю полосу с 3 пунктами */
+  footer .footer-bottom,
+  footer .container > .footer-bottom,
+  footer .footer-inner > .footer-bottom,
+  footer .footer-wrap > .footer-bottom,
+  footer > .container > :last-child{
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 16px !important;
+    padding: 20px 0 !important;
+    margin: 0 !important;
+    border-top: none !important;
+    background: transparent !important;
+    color: var(--muted) !important;
+  }
+  footer .footer-bottom *,
+  footer > .container > :last-child *{
+    color: var(--muted) !important;
+    font-size: 12.5px !important;
+  }
+
+  @media (max-width: 560px){
+    .form-section{ padding: 40px 14px; }
+    .application-form{ padding: 28px 20px 24px; border-radius: 22px; }
+    .application-form button{ width: 100%; justify-content: center; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .application-form,
+    .application-form label,
+    .application-form button,
+    .form-intro::after,
+    .application-form button::after{
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+
+<section class="form-section">
+  <form class="application-form" method="post" autocomplete="on">
+    <div class="form-intro">
+      <h2>Заявка на участие</h2>
+      <p>Поля со звёздочкой обязательны.</p>
+    </div>
+
+    <label>Имя родителя / представителя *
+      <input name="parent_name" required maxlength="120" placeholder="Как к вам обращаться" autocomplete="name">
+    </label>
+
+    <label>Имя участника *
+      <input name="child_name" required maxlength="120" placeholder="Имя участника">
+    </label>
+
+    <label>Возраст участника *
+      <input name="child_age" required maxlength="20" placeholder="Например, 12 лет" inputmode="numeric">
+    </label>
+
+    <label>Электронная почта для связи *
+      <input type="email" name="email" required maxlength="160" placeholder="name@example.com" autocomplete="email">
+    </label>
+
+    <label>Телефон
+      <input type="tel" name="phone" maxlength="40" placeholder="+7 ..." autocomplete="tel">
+    </label>
+
+    <label>Что нам важно знать?
+      <textarea name="message" rows="4" maxlength="2000" placeholder="Вопросы, пожелания или комментарии"></textarea>
+    </label>
+
+    <p class="privacy-note">
+      Отправляя форму, вы передаёте контактные данные команде лагеря для ответа на заявку.
+      Перед реальным запуском добавьте ссылку на политику обработки персональных данных
+      и корректное согласие законного представителя.
+    </p>
+
+    <button type="submit">
+      Отправить заявку <span>↗</span>
+    </button>
+  </form>
+</section>
+
+{% endblock %}

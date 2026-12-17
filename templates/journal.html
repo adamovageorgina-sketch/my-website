@@ -1,0 +1,300 @@
+{% extends "base.html" %}
+{% block title %}Преподаватели — Дьогур{% endblock %}
+
+{% block content %}
+
+<style>
+/* ==========================
+   ПРЕПОДАВАТЕЛИ — ДЬОГУР
+========================== */
+
+.teachers-page {
+    --aqua: #b5f0d9;
+    --deep: #102f3b;
+    --ink: #ffffff;
+    min-height: calc(100vh - 160px);
+    padding: 100px 8% 115px;
+    background:
+        radial-gradient(ellipse at 72% 25%, rgba(76,177,168,.55), transparent 36%),
+        radial-gradient(ellipse at 85% 85%, rgba(239,174,103,.28), transparent 30%),
+        linear-gradient(125deg, #102f3b 0%, #14535a 52%, #163e46 100%);
+    color: var(--ink);
+    overflow: hidden;
+}
+
+.teachers-page * {
+    box-sizing: border-box;
+}
+
+.teachers-heading {
+    max-width: 1200px;
+    margin: 0 auto 55px;
+}
+
+.teachers-page .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #b8e8d9;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.teachers-page .eyebrow span {
+    width: 24px;
+    height: 2px;
+    background: #e6a65b;
+}
+
+.teachers-heading h1,
+.teachers-heading h2 {
+    margin: 0 0 20px;
+    font-size: clamp(40px, 5.2vw, 68px);
+    line-height: 1.05;
+    letter-spacing: -2px;
+    font-weight: 500;
+    color: #ffffff;
+}
+
+.teachers-heading h2 em,
+.teachers-heading h1 em {
+    color: var(--aqua);
+    font-family: Georgia, serif;
+    font-weight: 400;
+}
+
+.teachers-heading p {
+    max-width: 540px;
+    margin: 0;
+    color: rgba(255, 255, 255, .82);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.teachers-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.teacher-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, .10);
+    border: 1px solid rgba(255, 255, 255, .25);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #ffffff;
+    transition: transform .3s ease, background .3s ease, box-shadow .3s ease;
+}
+
+.teacher-card:hover {
+    transform: translateY(-8px);
+    background: rgba(255, 255, 255, .16);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, .35);
+}
+
+.teacher-photo {
+    width: 100%;
+    height: 280px;
+    overflow: hidden;
+}
+
+.teacher-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s ease;
+}
+
+.teacher-card:hover .teacher-photo img {
+    transform: scale(1.06);
+}
+
+.teacher-body {
+    padding: 24px 22px 26px;
+}
+
+.teacher-role {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: #b8e8d9;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.teacher-body h3 {
+    margin: 0 0 10px;
+    font-size: 23px;
+    font-weight: 500;
+    color: #ffffff;
+}
+
+.teacher-body p {
+    margin: 0;
+    color: rgba(255, 255, 255, .82);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+@media (max-width: 950px) {
+    .teachers-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .teachers-page {
+        padding: 70px 6% 85px;
+    }
+
+    .teachers-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .teacher-photo {
+        height: 250px;
+    }
+}
+
+/* ===== ШАПКА И ПОДВАЛ В ЦВЕТ СЛАЙДЕРА ===== */
+html, body {
+    background: #102f3b !important;
+}
+header, .header, .site-header, .navbar, #header, .top-header {
+    background: linear-gradient(125deg, #102f3b 0%, #14535a 52%, #163e46 100%) !important;
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.15) !important;
+}
+header *, .header *, .site-header *, .navbar *, #header * {
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.65) !important;
+}
+header small, .header small, .site-header small,
+header .subtitle, .header .subtitle {
+    color: rgba(255, 255, 255, 0.72) !important;
+}
+header a, .header a, .site-header a, .navbar a {
+    background: transparent !important;
+}
+header a:hover, .header a:hover, .site-header a:hover, .navbar a:hover {
+    background: rgba(255, 255, 255, 0.14) !important;
+}
+footer, .footer, .site-footer, #footer, .bottom-footer {
+    background: linear-gradient(125deg, #102f3b 0%, #14535a 52%, #163e46 100%) !important;
+    color: #ffffff !important;
+    margin-top: 0 !important;
+    border-color: rgba(255, 255, 255, 0.15) !important;
+}
+footer *, .footer *, .site-footer *, #footer * {
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.45) !important;
+}
+footer small, .footer small, .site-footer small {
+    color: rgba(255, 255, 255, 0.65) !important;
+}
+main, .main, #main, .page-wrapper {
+    background: transparent !important;
+}
+</style>
+
+<section class="teachers-page">
+
+    <div class="teachers-heading">
+        <div class="eyebrow"><span></span> ПРЕПОДАВАТЕЛИ ЛАГЕРЯ</div>
+        <h1>Люди, которые<br>ведут <em>за собой.</em></h1>
+        <p>
+            Наши преподаватели и наставники помогают участникам
+            пробовать новое, задавать вопросы и находить собственные
+            интересы в творчестве, науке и командной работе.
+        </p>
+    </div>
+
+    <div class="teachers-grid">
+
+        <article class="teacher-card">
+            <div class="teacher-photo">
+                <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=800&q=80"
+                     alt="Преподаватель 1">
+            </div>
+            <div class="teacher-body">
+                <span class="teacher-role">Исследования и проекты</span>
+                <h3>Имя Фамилия</h3>
+                <p>Помогает превращать любопытство в настоящие исследования и первые проекты.</p>
+            </div>
+        </article>
+
+        <article class="teacher-card">
+            <div class="teacher-photo">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80"
+                     alt="Преподаватель 2">
+            </div>
+            <div class="teacher-body">
+                <span class="teacher-role">Творчество и мастерская</span>
+                <h3>Имя Фамилия</h3>
+                <p>Учит не бояться чистого листа, придумывать идеи и доводить замысел до результата.</p>
+            </div>
+        </article>
+
+        <article class="teacher-card">
+            <div class="teacher-photo">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80"
+                     alt="Преподаватель 3">
+            </div>
+            <div class="teacher-body">
+                <span class="teacher-role">Команда и общение</span>
+                <h3>Имя Фамилия</h3>
+                <p>Создаёт атмосферу поддержки, помогает договариваться и работать в команде.</p>
+            </div>
+        </article>
+
+        <article class="teacher-card">
+            <div class="teacher-photo">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80"
+                     alt="Преподаватель 4">
+            </div>
+            <div class="teacher-body">
+                <span class="teacher-role">Природа и активность</span>
+                <h3>Имя Фамилия</h3>
+                <p>Проводит занятия на свежем воздухе и учит замечать детали окружающего мира.</p>
+            </div>
+        </article>
+
+        <article class="teacher-card">
+            <div class="teacher-photo">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80"
+                     alt="Преподаватель 5">
+            </div>
+            <div class="teacher-body">
+                <span class="teacher-role">Языки и диалог</span>
+                <h3>Имя Фамилия</h3>
+                <p>Помогает свободнее выражать мысли, задавать вопросы и слышать друг друга.</p>
+            </div>
+        </article>
+
+        <article class="teacher-card">
+            <div class="teacher-photo">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80"
+                     alt="Преподаватель 6">
+            </div>
+            <div class="teacher-body">
+                <span class="teacher-role">Наставник смены</span>
+                <h3>Имя Фамилия</h3>
+                <p>Поддерживает участников каждый день, помогает находить друзей и не сдаваться.</p>
+            </div>
+        </article>
+
+    </div>
+
+</section>
+
+{% endblock %}

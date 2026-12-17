@@ -1,0 +1,1192 @@
+{% extends "base.html" %}
+{% block title %}О лагере — Дьогур{% endblock %}
+
+{% block content %}
+
+<style>
+/* =========================
+   ОСНОВНЫЕ ЦВЕТА И СТИЛЬ
+========================= */
+
+.about-page {
+    --aqua: #b5f0d9;
+    --deep: #102f3b;
+    --mint: #c5e8dc;
+    --cream: #f3f0e7;
+    --orange: #e6a65b;
+    --ink: #ffffff;
+    background: linear-gradient(125deg, #102f3b 0%, #14535a 52%, #163e46 100%);
+    color: var(--ink);
+    overflow: hidden;
+}
+
+.about-page * {
+    box-sizing: border-box;
+}
+
+.about-page img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+}
+
+.about-page .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #b8e8d9;
+}
+
+.about-page .eyebrow span {
+    width: 24px;
+    height: 2px;
+    background: var(--orange);
+}
+
+.about-page h1,
+.about-page h2,
+.about-page h3,
+.about-page p {
+    margin-top: 0;
+}
+
+/* =========================
+   ПЕРВЫЙ ЭКРАН
+========================= */
+
+.about-intro {
+    position: relative;
+    min-height: 570px;
+    padding: 95px 8%;
+    background:
+        radial-gradient(ellipse at 72% 40%, rgba(76,177,168,.55), transparent 36%),
+        radial-gradient(ellipse at 85% 85%, rgba(239,174,103,.28), transparent 30%),
+        linear-gradient(125deg, #102f3b 0%, #14535a 52%, #163e46 100%);
+    color: white;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.about-intro::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: .14;
+    background-image: radial-gradient(#fff 1px, transparent 1px);
+    background-size: 30px 30px;
+    pointer-events: none;
+}
+
+.intro-copy {
+    position: relative;
+    z-index: 2;
+    max-width: 560px;
+    animation: aboutRise .9s ease both;
+}
+
+.intro-copy .eyebrow {
+    color: #b8e8d9;
+}
+
+.intro-copy h1 {
+    margin: 28px 0;
+    font-size: clamp(48px, 6vw, 82px);
+    line-height: .98;
+    letter-spacing: -4px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.intro-copy h1 em {
+    color: #b5f0d9;
+    font-family: Georgia, serif;
+    font-weight: 400;
+}
+
+.intro-copy p {
+    max-width: 420px;
+    color: rgba(255, 255, 255, .82);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.intro-note {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 13px 19px;
+    border: 1px solid rgba(190, 244, 231, .45);
+    border-radius: 30px;
+    color: white;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.intro-collage {
+    position: relative;
+    height: 390px;
+    z-index: 2;
+}
+
+.intro-photo {
+    position: absolute;
+    overflow: hidden;
+    border: 7px solid #f3f0e7;
+    border-radius: 5px;
+    box-shadow: 0 25px 55px #082c2b66;
+    transition: transform .5s ease;
+}
+
+.intro-photo:hover {
+    transform: rotate(0deg) scale(1.05);
+    z-index: 5;
+}
+
+.intro-photo img {
+    height: 100%;
+}
+
+.intro-photo.one {
+    width: 60%;
+    height: 270px;
+    top: 20px;
+    left: 10%;
+    transform: rotate(-7deg);
+}
+
+.intro-photo.two {
+    width: 45%;
+    height: 205px;
+    right: 0;
+    bottom: 10px;
+    transform: rotate(8deg);
+}
+
+.intro-photo.three {
+    width: 35%;
+    height: 155px;
+    left: 0;
+    bottom: 0;
+    transform: rotate(-11deg);
+}
+
+.intro-sticker {
+    position: absolute;
+    z-index: 4;
+    right: 5%;
+    top: 0;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: var(--orange);
+    color: var(--deep);
+    display: grid;
+    place-items: center;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    line-height: 1.1;
+    transform: rotate(12deg);
+    box-shadow: 0 10px 30px #0002;
+}
+
+/* Плавающие точки */
+
+.about-star {
+    position: absolute;
+    color: #b8e8d9;
+    animation: starFloat 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.about-star.s1 {
+    top: 15%;
+    left: 48%;
+    font-size: 25px;
+}
+
+.about-star.s2 {
+    bottom: 12%;
+    right: 7%;
+    font-size: 35px;
+    animation-delay: 1s;
+}
+
+@keyframes starFloat {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-13px) rotate(15deg); }
+}
+
+@keyframes aboutRise {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================
+   ЗАЧЕМ МЫ ЗДЕСЬ
+========================= */
+
+.about-why {
+    padding: 110px 8%;
+    position: relative;
+    background: linear-gradient(125deg, #102f3b 0%, #14535a 52%, #163e46 100%);
+    color: #ffffff;
+}
+
+.why-heading {
+    display: grid;
+    grid-template-columns: .7fr 1.3fr;
+    gap: 50px;
+    margin-bottom: 65px;
+}
+
+.why-heading h2 {
+    font-size: clamp(38px, 5vw, 65px);
+    line-height: 1.05;
+    letter-spacing: -2px;
+    font-weight: 500;
+    color: #ffffff;
+}
+
+.why-heading h2 em {
+    color: var(--aqua);
+    font-family: Georgia, serif;
+    font-weight: 400;
+}
+
+.why-heading .why-text {
+    max-width: 480px;
+    color: rgba(255, 255, 255, .82);
+    font-size: 16px;
+    line-height: 1.9;
+    align-self: end;
+    padding-bottom: 8px;
+}
+
+/* Фотоколлаж */
+
+.why-gallery {
+    display: grid;
+    grid-template-columns: 1.15fr .85fr 1fr;
+    grid-template-rows: 220px 190px;
+    gap: 18px;
+}
+
+.why-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 5px;
+    background: #174d49;
+}
+
+.why-card img {
+    height: 100%;
+    transition: transform .7s cubic-bezier(.2,.7,.2,1);
+}
+
+.why-card:hover img {
+    transform: scale(1.07);
+}
+
+.why-card:first-child {
+    grid-row: span 2;
+}
+
+.why-card:nth-child(2) {
+    transform: translateY(20px);
+}
+
+.why-card:nth-child(3) {
+    transform: translateY(-8px);
+}
+
+.why-card:nth-child(4) {
+    transform: translateY(10px);
+}
+
+.why-card:nth-child(5) {
+    transform: translateY(-5px);
+}
+
+.why-card-label {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    padding: 9px 13px;
+    border-radius: 3px;
+    background: #f3f0e7ed;
+    color: var(--deep);
+    font-family: Georgia, serif;
+    font-size: 14px;
+}
+
+/* =========================
+   ЛЕНТА ВОСПОМИНАНИЙ
+========================= */
+
+.memory-section {
+    padding: 95px 8% 110px;
+    background: linear-gradient(125deg, #102f3b 0%, #14535a 52%, #163e46 100%);
+    color: #ffffff;
+    position: relative;
+}
+
+.memory-title {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.memory-title h2 {
+    margin: 18px 0 0;
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1.05;
+    font-weight: 500;
+    color: #ffffff;
+}
+
+.memory-title h2 em {
+    color: var(--aqua);
+    font-family: Georgia, serif;
+    font-weight: 400;
+}
+
+.memory-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.memory-arrow {
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(255, 255, 255, .55);
+    border-radius: 50%;
+    background: transparent;
+    color: #ffffff;
+    font-size: 22px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.memory-arrow:hover {
+    background: #ffffff;
+    color: var(--deep);
+}
+
+.memory-slider {
+    display: flex;
+    gap: 22px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    padding: 10px 3px 25px;
+}
+
+.memory-slider::-webkit-scrollbar {
+    display: none;
+}
+
+.memory-item {
+    flex: 0 0 285px;
+    background: #f8f6ee;
+    padding: 11px 11px 22px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+    transform: rotate(-1.5deg);
+    transition: transform .3s;
+}
+
+.memory-item:nth-child(even) {
+    transform: rotate(1.7deg) translateY(12px);
+}
+
+.memory-item:hover {
+    transform: rotate(0) translateY(-5px);
+}
+
+.memory-item img {
+    height: 220px;
+}
+
+.memory-item p {
+    margin: 15px 5px 0;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    color: var(--deep);
+}
+
+/* =========================
+   ОТЗЫВЫ
+========================= */
+
+.reviews-section {
+    padding: 110px 8%;
+    background: linear-gradient(125deg, #102f3b 0%, #14535a 52%, #163e46 100%);
+    color: #ffffff;
+}
+
+.reviews-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.reviews-heading .eyebrow {
+    justify-content: center;
+    color: #b8e8d9;
+}
+
+.reviews-heading h2 {
+    margin: 20px 0 12px;
+    font-size: clamp(38px, 5vw, 60px);
+    font-weight: 500;
+    letter-spacing: -2px;
+    color: #ffffff;
+}
+
+.reviews-heading h2 em {
+    color: var(--aqua);
+    font-family: Georgia, serif;
+    font-weight: 400;
+}
+
+.reviews-heading p {
+    color: rgba(255, 255, 255, .78);
+    font-size: 14px;
+}
+
+.review-slider {
+    max-width: 760px;
+    margin: auto;
+    position: relative;
+    min-height: 280px;
+}
+
+.review-card {
+    display: none;
+    padding: 45px 55px;
+    background: #fffdf6;
+    border: 1px solid #e6e2d6;
+    box-shadow: 0 20px 55px rgba(0, 0, 0, .3);
+    text-align: center;
+    animation: aboutRise .5s ease;
+}
+
+.review-card.active {
+    display: block;
+}
+
+.review-quote {
+    color: var(--orange);
+    font-family: Georgia, serif;
+    font-size: 65px;
+    line-height: .8;
+}
+
+.review-card blockquote {
+    margin: 20px auto;
+    max-width: 590px;
+    font-family: Georgia, serif;
+    font-size: clamp(19px, 3vw, 27px);
+    line-height: 1.5;
+    color: var(--deep);
+}
+
+.review-author {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #1b7773;
+    font-weight: 800;
+}
+
+.review-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.review-controls button {
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(255, 255, 255, .55);
+    border-radius: 50%;
+    background: transparent;
+    color: #ffffff;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.review-controls button:hover {
+    background: #ffffff;
+    color: var(--deep);
+}
+
+.review-dots {
+    display: flex;
+    gap: 7px;
+}
+
+.review-dot {
+    width: 7px;
+    height: 7px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .35);
+    padding: 0;
+    cursor: pointer;
+}
+
+.review-dot.active {
+    background: var(--aqua);
+    transform: scale(1.4);
+}
+
+/* =========================
+   ФИНАЛЬНЫЙ ЭКРАН
+========================= */
+
+.about-finale {
+    position: relative;
+    padding: 105px 8%;
+    text-align: center;
+    color: white;
+    background:
+        radial-gradient(ellipse at 72% 40%, rgba(76,177,168,.55), transparent 36%),
+        radial-gradient(ellipse at 85% 85%, rgba(239,174,103,.28), transparent 30%),
+        linear-gradient(125deg, #102f3b 0%, #14535a 52%, #163e46 100%);
+    overflow: hidden;
+}
+
+.about-finale::before,
+.about-finale::after {
+    content: "✦";
+    position: absolute;
+    color: #b8e8d9;
+    font-size: 60px;
+    opacity: .5;
+    animation: starFloat 5s infinite;
+}
+
+.about-finale::before {
+    top: 20%;
+    left: 13%;
+}
+
+.about-finale::after {
+    right: 13%;
+    bottom: 20%;
+    animation-delay: 1s;
+}
+
+.about-finale h2 {
+    max-width: 760px;
+    margin: 0 auto 20px;
+    font-size: clamp(38px, 5vw, 65px);
+    line-height: 1.08;
+    font-weight: 500;
+    color: #ffffff;
+}
+
+.about-finale h2 em {
+    color: #b5f0d9;
+    font-family: Georgia, serif;
+    font-weight: 400;
+}
+
+.about-finale p {
+    max-width: 470px;
+    margin: 0 auto 30px;
+    color: rgba(255, 255, 255, .82);
+    line-height: 1.8;
+}
+
+.about-finale a {
+    display: inline-block;
+    padding: 16px 27px;
+    border-radius: 40px;
+    background: #f3f0e7;
+    color: var(--deep);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+.about-finale a:hover {
+    background: var(--orange);
+    transform: translateY(-4px);
+}
+
+/* =========================
+   ПОЯВЛЕНИЕ ПРИ ПРОКРУТКЕ
+========================= */
+
+.about-page .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .7s ease, transform .7s ease;
+}
+
+.about-page .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================
+   АДАПТАЦИЯ
+========================= */
+
+@media (max-width: 800px) {
+    .about-intro {
+        grid-template-columns: 1fr;
+        padding: 75px 7%;
+        gap: 20px;
+    }
+
+    .intro-collage {
+        height: 330px;
+        max-width: 520px;
+        width: 100%;
+        margin: auto;
+    }
+
+    .why-heading {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .why-gallery {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 210px 180px 180px;
+    }
+
+    .why-card:first-child {
+        grid-row: auto;
+        grid-column: span 2;
+    }
+
+    .why-card:nth-child(n) {
+        transform: none;
+    }
+
+    .memory-title {
+        align-items: start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 500px) {
+    .about-intro {
+        padding: 60px 6%;
+    }
+
+    .intro-copy h1 {
+        letter-spacing: -2px;
+    }
+
+    .intro-collage {
+        height: 260px;
+    }
+
+    .intro-photo.one {
+        height: 190px;
+    }
+    .intro-photo.two {
+        height: 145px;
+    }
+
+    .intro-photo.three {
+        height: 115px;
+    }
+
+    .about-why,
+    .memory-section,
+    .reviews-section {
+        padding: 70px 6%;
+    }
+
+    .why-gallery {
+        grid-template-rows: 190px 150px 150px;
+        gap: 10px;
+    }
+
+    .memory-item {
+        flex-basis: 245px;
+    }
+
+    .memory-item img {
+        height: 185px;
+    }
+
+    .review-card {
+        padding: 35px 20px;
+    }
+
+    .about-finale {
+        padding: 75px 7%;
+    }
+}
+
+/* ===== ШАПКА И ПОДВАЛ В ЦВЕТ СЛАЙДЕРА ===== */
+html, body {
+    background: #102f3b !important;
+}
+header, .header, .site-header, .navbar, #header, .top-header {
+    background: linear-gradient(125deg, #102f3b 0%, #14535a 52%, #163e46 100%) !important;
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.15) !important;
+}
+header *, .header *, .site-header *, .navbar *, #header * {
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.65) !important;
+}
+header small, .header small, .site-header small,
+header .subtitle, .header .subtitle {
+    color: rgba(255, 255, 255, 0.72) !important;
+}
+header a, .header a, .site-header a, .navbar a {
+    background: transparent !important;
+}
+header a:hover, .header a:hover, .site-header a:hover, .navbar a:hover {
+    background: rgba(255, 255, 255, 0.14) !important;
+}
+footer, .footer, .site-footer, #footer, .bottom-footer {
+    background: linear-gradient(125deg, #102f3b 0%, #14535a 52%, #163e46 100%) !important;
+    color: #ffffff !important;
+    margin-top: 0 !important;
+    border-color: rgba(255, 255, 255, 0.15) !important;
+}
+footer *, .footer *, .site-footer *, #footer * {
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.45) !important;
+}
+footer small, .footer small, .site-footer small {
+    color: rgba(255, 255, 255, 0.65) !important;
+}
+main, .main, #main, .page-wrapper {
+    background: transparent !important;
+}
+</style>
+
+<div class="about-page">
+
+    <!-- ПЕРВЫЙ ЭКРАН -->
+
+    <section class="about-intro">
+
+        <span class="about-star s1">✦</span>
+        <span class="about-star s2">✧</span>
+
+        <div class="intro-copy">
+            <div class="eyebrow">
+                <span></span> ЗНАКОМСТВО С ДЬОГУРОМ
+            </div>
+
+            <h1>
+                Лето,<br>
+                которое<br>
+                <em>остаётся.</em>
+            </h1>
+
+            <p>
+                Есть места, из которых не хочется уезжать.
+                Места, где обычные дни становятся историями,
+                а случайные знакомства превращаются в дружбу.
+                Для нас Дьогур — именно такое место.
+            </p>
+
+            <div class="intro-note">
+                ✦ Летний образовательный лагерь
+            </div>
+        </div>
+
+        <div class="intro-collage">
+
+            <div class="intro-photo one">
+                <img src="{{ url_for('static', filename='images/gallery1.jpg') }}"
+                     alt="Участники лагеря">
+            </div>
+
+            <div class="intro-photo two">
+                <img src="{{ url_for('static', filename='images/gallery3.jpg') }}"
+                     alt="Летние мероприятия">
+            </div>
+
+            <div class="intro-photo three">
+                <img src="{{ url_for('static', filename='images/gallery6.jpg') }}"
+                     alt="Друзья в лагере">
+            </div>
+
+            <div class="intro-sticker">
+                наше<br>лето<br>✦
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ЗАЧЕМ МЫ ЗДЕСЬ -->
+
+    <section class="about-why">
+
+        <div class="why-heading reveal">
+
+            <div>
+                <div class="eyebrow">
+                    <span></span> ЗАЧЕМ МЫ ЗДЕСЬ
+                </div>
+            </div>
+
+            <div>
+                <h2>
+                    Чтобы у каждого<br>
+                    было пространство<br>
+                    <em>для роста.</em>
+                </h2>
+
+                <p class="why-text">
+                    Мы верим, что образование начинается не только
+                    с учебников. Оно начинается с интереса, опыта,
+                    диалога и возможности попробовать.
+
+                    В лагере мы соединяем познавательные занятия,
+                    совместные проекты, творчество и время на природе.
+                    Важен не идеальный результат, а путь, который
+                    участник проходит вместе с командой.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- ФОТОГРАФИИ В НЕОБЫЧНОЙ КОМПОЗИЦИИ -->
+
+        <div class="why-gallery reveal">
+
+            <div class="why-card">
+                <img src="{{ url_for('static', filename='images/gallery7.jpg') }}"
+                     alt="Участники лагеря вместе">
+                <span class="why-card-label">Вместе интереснее</span>
+            </div>
+
+            <div class="why-card">
+                <img src="{{ url_for('static', filename='images/gallery9.jpg') }}"
+                     alt="Творческое занятие">
+                <span class="why-card-label">Пробуем новое</span>
+            </div>
+
+            <div class="why-card">
+                <img src="{{ url_for('static', filename='images/gallery2.jpg') }}"
+                     alt="Летняя прогулка">
+                <span class="why-card-label">Открываем мир</span>
+            </div>
+
+            <div class="why-card">
+                <img src="{{ url_for('static', filename='images/gallery10.jpg') }}"
+                     alt="Совместная работа">
+                <span class="why-card-label">Создаём идеи</span>
+            </div>
+
+            <div class="why-card">
+                <img src="{{ url_for('static', filename='images/gallery12.jpg') }}"
+                     alt="Игры на свежем воздухе">
+                <span class="why-card-label">Живём активно</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ЛЕНТА ВОСПОМИНАНИЙ -->
+
+    <section class="memory-section">
+
+        <div class="memory-title reveal">
+
+            <div>
+                <div class="eyebrow">
+                    <span></span> СТРАНИЦЫ НАШЕГО ЛЕТА
+                </div>
+
+                <h2>
+                    Маленькие моменты.<br>
+                    <em>Большие воспоминания.</em>
+                </h2>
+            </div>
+
+            <div class="memory-controls">
+                <button class="memory-arrow" id="memoryPrev"
+                        aria-label="Предыдущие фотографии">←</button>
+
+                <button class="memory-arrow" id="memoryNext"
+                        aria-label="Следующие фотографии">→</button>
+            </div>
+
+        </div>
+
+        <div class="memory-slider reveal" id="memorySlider">
+
+            <article class="memory-item">
+                <img src="{{ url_for('static', filename='images/gallery1.jpg') }}" alt="Фото лагеря 1">
+                <p>День, полный открытий</p>
+            </article>
+
+            <article class="memory-item">
+                <img src="{{ url_for('static', filename='images/gallery3.jpg') }}" alt="Фото лагеря 2">
+                <p>Время быть вместе</p>
+            </article>
+
+            <article class="memory-item">
+                <img src="{{ url_for('static', filename='images/gallery4.jpg') }}" alt="Фото лагеря 3">
+                <p>Наши общие истории</p>
+            </article>
+
+            <article class="memory-item">
+                <img src="{{ url_for('static', filename='images/gallery5.jpg') }}" alt="Фото лагеря 4">
+                <p>Моменты радости</p>
+            </article>
+
+            <article class="memory-item">
+                <img src="{{ url_for('static', filename='images/gallery8.jpg') }}" alt="Фото лагеря 5">
+                <p>Команда Дьогура</p>
+            </article>
+
+            <article class="memory-item">
+                <img src="{{ url_for('static', filename='images/gallery11.jpg') }}" alt="Фото лагеря 6">
+                <p>Всё начинается с идеи</p>
+            </article>
+
+            <article class="memory-item">
+                <img src="{{ url_for('static', filename='images/gallery6.jpg') }}" alt="Фото лагеря 7">
+                <p>Дружба и приключения</p>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- ОТЗЫВЫ -->
+
+    <section class="reviews-section">
+
+        <div class="reviews-heading reveal">
+
+            <div class="eyebrow">
+                <span></span> ТЁПЛЫЕ СЛОВА
+                <span></span>
+            </div>
+
+            <h2>
+                Что остаётся<br>
+                <em>после лета?</em>
+            </h2>
+
+            <p>
+                Здесь можно разместить настоящие отзывы участников и родителей.
+            </p>
+
+        </div>
+
+        <div class="review-slider reveal">
+
+            <!-- Это примеры оформления. Замени текст на настоящие отзывы. -->
+
+            <div class="review-card active">
+                <div class="review-quote">“</div>
+                <blockquote>
+                    Здесь можно написать настоящий отзыв
+                    участника о том, что ему больше всего
+                    понравилось в лагере.
+                </blockquote>
+                <div class="review-author">Имя участника</div>
+            </div>
+
+            <div class="review-card">
+                <div class="review-quote">“</div>
+                <blockquote>
+                    Здесь можно разместить отзыв родителя
+                    о впечатлениях ребёнка от летней смены.
+                </blockquote>
+                <div class="review-author">Имя родителя</div>
+            </div>
+
+            <div class="review-card">
+                <div class="review-quote">“</div>
+                <blockquote>
+                    Здесь можно рассказать о любимом занятии,
+                    новых знакомствах и открытиях.
+                </blockquote>
+                <div class="review-author">Имя участника</div>
+            </div>
+
+        </div>
+
+        <div class="review-controls">
+
+            <button id="reviewPrev" aria-label="Предыдущий отзыв">←</button>
+
+            <div class="review-dots" id="reviewDots">
+                <button class="review-dot active" aria-label="Отзыв 1"></button>
+                <button class="review-dot" aria-label="Отзыв 2"></button>
+                <button class="review-dot" aria-label="Отзыв 3"></button>
+            </div>
+
+            <button id="reviewNext" aria-label="Следующий отзыв">→</button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ФИНАЛ -->
+
+    <section class="about-finale">
+
+        <div class="eyebrow" style="justify-content:center;">
+            <span></span> ТВОЯ ЛЕТНЯЯ ИСТОРИЯ
+            <span></span>
+        </div>
+
+        <h2>
+            А вдруг это лето<br>
+            станет <em>особенным?</em>
+        </h2>
+
+        <p>
+            Новые впечатления, интересные занятия,
+            знакомые лица и истории, которые захочется
+            вспоминать снова.
+        </p>
+
+        <a href="{{ url_for('program') }}">
+            УЗНАТЬ О ПРОГРАММЕ ↗
+        </a>
+
+    </section>
+
+</div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // ЛЕНТА ФОТОГРАФИЙ
+
+    const memorySlider = document.getElementById("memorySlider");
+    const memoryPrev = document.getElementById("memoryPrev");
+    const memoryNext = document.getElementById("memoryNext");
+
+    if (memorySlider && memoryPrev && memoryNext) {
+
+        memoryNext.addEventListener("click", function () {
+            memorySlider.scrollBy({
+                left: 310,
+                behavior: "smooth"
+            });
+        });
+
+        memoryPrev.addEventListener("click", function () {
+            memorySlider.scrollBy({
+                left: -310,
+                behavior: "smooth"
+            });
+        });
+
+    }
+
+
+    // ПЕРЕКЛЮЧЕНИЕ ОТЗЫВОВ
+
+    const reviewCards = document.querySelectorAll(".review-card");
+    const reviewDots = document.querySelectorAll(".review-dot");
+
+    const reviewPrev = document.getElementById("reviewPrev");
+    const reviewNext = document.getElementById("reviewNext");
+
+    let currentReview = 0;
+
+    function showReview(index) {
+
+        if (!reviewCards.length) return;
+
+        currentReview =
+            (index + reviewCards.length) % reviewCards.length;
+
+        reviewCards.forEach(function (card, i) {
+            card.classList.toggle("active", i === currentReview);
+        });
+
+        reviewDots.forEach(function (dot, i) {
+            dot.classList.toggle("active", i === currentReview);
+        });
+
+    }
+
+    if (reviewPrev && reviewNext) {
+
+        reviewPrev.addEventListener("click", function () {
+            showReview(currentReview - 1);
+        });
+
+        reviewNext.addEventListener("click", function () {
+            showReview(currentReview + 1);
+        });
+
+        reviewDots.forEach(function (dot, i) {
+            dot.addEventListener("click", function () {
+                showReview(i);
+            });
+        });
+
+    }
+
+
+    // ПОЯВЛЕНИЕ БЛОКОВ ПРИ ПРОКРУТКЕ
+
+    const revealElements = document.querySelectorAll(
+        ".about-page .reveal"
+    );
+
+    if ("IntersectionObserver" in window) {
+
+        const observer = new IntersectionObserver(function (entries) {
+
+            entries.forEach(function (entry) {
+
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                    }
+
+            });
+
+        }, {
+            threshold: 0.12
+        });
+
+        revealElements.forEach(function (element) {
+            observer.observe(element);
+        });
+
+    } else {
+
+        revealElements.forEach(function (element) {
+            element.classList.add("visible");
+        });
+
+    }
+
+});
+</script>
+
+{% endblock %}

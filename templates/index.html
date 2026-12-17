@@ -1,0 +1,767 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+:root {
+    --green: #174d49;
+    --green-dark: #103b3a;
+    --cream: #f3f0e7;
+    --ink: #203c39;
+    --orange: #e6a65b;
+    --mint: #a8e3d0;
+}
+body { background: #102f3b; color: #ffffff; }
+
+/* ===== НОВЫЙ ГЛАВНЫЙ ЭКРАН ===== */
+.hero {
+    position: relative;
+    min-height: 690px;
+    height: min(88vh, 850px);
+    overflow: hidden;
+    isolation: isolate;
+    color: #fff;
+    background:
+      radial-gradient(ellipse at 72% 40%, rgba(76,177,168,.55), transparent 36%),
+      radial-gradient(ellipse at 85% 85%, rgba(239,174,103,.28), transparent 30%),
+      linear-gradient(125deg, #102f3b 0%, #14535a 52%, #163e46 100%);
+}
+.hero::before, .hero::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(190,244,231,.18);
+    border-radius: 50%;
+    pointer-events: none;
+}
+.hero::before { width: 720px; height: 720px; right: -130px; top: -250px; }
+.hero::after { width: 520px; height: 520px; left: -260px; bottom: -340px; }
+.hero-stars {
+    position:absolute; inset:0; pointer-events:none; opacity:.75;
+    background-image:
+      radial-gradient(2px 2px at 12% 18%, #fff 50%, transparent 60%),
+      radial-gradient(2px 2px at 36% 72%, #d8fff4 50%, transparent 60%),
+      radial-gradient(3px 3px at 77% 19%, #ffe0a4 50%, transparent 60%),
+      radial-gradient(2px 2px at 91% 64%, #fff 50%, transparent 60%),
+      radial-gradient(2px 2px at 62% 88%, #d8fff4 50%, transparent 60%);
+    animation: twinkle 4s ease-in-out infinite alternate;
+}
+@keyframes twinkle { from { opacity:.35; } to { opacity:1; } }
+
+.hero-inner {
+    width:min(1320px, 92%);
+    height:100%;
+    min-height:690px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:minmax(320px,.82fr) minmax(500px,1.18fr);
+    align-items:center;
+    gap:20px;
+    position:relative;
+    z-index:2;
+    padding:55px 0 70px;
+}
+.hero-copy { position:relative; z-index:5; padding-left:2%; }
+.hero-kicker {
+    color:#b8e8d9; text-transform:uppercase; letter-spacing:4px;
+    font-size:11px; margin-bottom:25px;
+}
+.hero h1 {
+    margin:0 0 24px; max-width:650px;
+    font-size:clamp(48px,6.1vw,86px);
+    line-height:.98; letter-spacing:-3px; font-weight:500;
+}
+.hero h1 em { color:#b5f0d9; font-family:Georgia,serif; font-weight:400; }
+.hero-copy p { max-width:410px; color:rgba(255,255,255,.82); line-height:1.8; font-size:16px; margin:0 0 30px; }
+.hero-cta {
+    display:inline-flex; align-items:center; gap:15px;
+    padding:16px 24px; border-radius:50px; text-decoration:none;
+    color:#123f40; background:linear-gradient(100deg,#fff0b7,#a8f0df);
+    font-weight:600; box-shadow:0 0 28px rgba(154,240,221,.25);
+    transition:transform .25s, box-shadow .25s;
+}
+.hero-cta:hover { transform:translateY(-4px); box-shadow:0 0 38px rgba(154,240,221,.5); }
+.hero-hint { margin-top:48px; color:rgba(255,255,255,.7); font-size:12px; letter-spacing:1px; }
+
+.island-stage {
+    position:relative; height:590px; min-width:0;
+    display:flex; align-items:center; justify-content:center;
+    perspective:1000px;
+}
+.island-glow {
+    position:absolute; width:min(570px,90%); aspect-ratio:1;
+    border-radius:50%;
+    background:radial-gradient(circle,rgba(119,228,208,.27),rgba(64,157,160,.09) 48%,transparent 70%);
+    filter:blur(8px); animation:glowPulse 5s ease-in-out infinite alternate;
+}
+@keyframes glowPulse { to { transform:scale(1.12); opacity:.65; } }
+.island-orbit {
+    position:absolute; width:560px; max-width:95%; height:230px;
+    border:2px solid rgba(178,245,226,.55); border-radius:50%;
+    transform:rotate(-17deg);
+    box-shadow:0 0 18px rgba(130,255,225,.35), inset 0 0 18px rgba(130,255,225,.12);
+    animation:orbitFloat 8s ease-in-out infinite;
+}
+.island-orbit.orbit-two {
+    width:620px; height:270px; transform:rotate(18deg);
+    border-color:rgba(255,210,145,.45); animation-delay:-3s;
+}
+@keyframes orbitFloat { 50% { transform:rotate(-12deg) translateY(-10px); } }
+
+.island {
+position:relative; width:min(490px,78%); height:365px;
+    border-radius:48% 52% 42% 45% / 42% 43% 57% 58%;
+    overflow:hidden; transform:rotate(-4deg);
+    border:7px solid rgba(210,255,239,.55);
+    box-shadow:0 25px 65px rgba(0,0,0,.35), 0 0 45px rgba(129,239,218,.35);
+    animation:islandHover 6s ease-in-out infinite;
+    background:#2b7770;
+}
+@keyframes islandHover { 0%,100% { transform:translateY(0) rotate(-4deg) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); } 50% { transform:translateY(-15px) rotate(-2deg) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); } }
+.island::after {
+    content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
+    background:linear-gradient(180deg,rgba(8,37,37,.02) 35%,rgba(8,37,37,.6));
+}
+.island-slides, .island-slide { position:absolute; inset:0; }
+.island-slide { opacity:0; transition:opacity 1s ease; }
+.island-slide.active { opacity:1; }
+.island-slide img { width:100%; height:100%; object-fit:cover; display:block; }
+.island-label {
+    position:absolute; z-index:3; left:28px; bottom:25px;
+    color:white; font-size:12px; letter-spacing:2px; text-transform:uppercase;
+    text-shadow:0 2px 8px #102f3b;
+}
+.island-base {
+    position:absolute; bottom:78px; width:68%; height:38px;
+    background:linear-gradient(90deg,#174e4b,#388f7d,#174e4b);
+    border-radius:50%; filter:blur(1px); opacity:.8;
+    box-shadow:0 20px 25px rgba(0,0,0,.28);
+}
+.portal {
+    position:absolute; z-index:4; width:185px; min-height:105px;
+    padding:16px 18px; border-radius:22px;
+    border:1px solid rgba(255,255,255,.58);
+    background:rgba(255,255,255,.13);
+    backdrop-filter:blur(13px); -webkit-backdrop-filter:blur(13px);
+    color:white; text-align:left; cursor:pointer;
+    box-shadow:0 12px 35px rgba(0,0,0,.16);
+    transition:transform .3s, background .3s, box-shadow .3s;
+}
+.portal:hover, .portal.active {
+    transform:translateY(-7px) scale(1.035);
+    background:rgba(255,255,255,.23);
+    box-shadow:0 0 28px rgba(164,255,228,.3);
+}
+.portal strong { display:block; font-size:17px; margin:7px 0 5px; }
+.portal span { color:rgba(255,255,255,.78); font-size:12px; line-height:1.4; }
+.portal-icon { font-size:24px; }
+.portal-one { top:55px; left:0; border-color:rgba(137,214,255,.8); }
+.portal-two { top:70px; right:0; border-color:rgba(255,207,143,.8); }
+.portal-three { bottom:50px; left:4%; border-color:rgba(173,246,190,.8); }
+.portal-four { bottom:38px; right:0; border-color:rgba(218,171,255,.8); }
+.hero-controls {
+    position:absolute; z-index:6; bottom:26px; left:50%;
+    transform:translateX(-50%); display:flex; align-items:center; gap:10px;
+}
+.hero-controls button {
+    width:10px; height:10px; border-radius:50%; border:1px solid white;
+    background:transparent; cursor:pointer; padding:0;
+}
+.hero-controls button.active { background:white; transform:scale(1.3); }
+.hero-arrows { position:absolute; right:4%; bottom:22px; z-index:6; display:flex; gap:10px; }
+.hero-arrows button {
+    width:43px; height:43px; border:1px solid rgba(255,255,255,.75);
+    border-radius:50%; color:white; background:transparent; cursor:pointer; font-size:20px;
+}
+.hero-arrows button:hover { background:white; color:var(--green); }
+
+/* ===== ОСТАЛЬНЫЕ СЕКЦИИ ===== */
+.section-pad { padding:110px 9%; }
+.intro { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+.eyebrow-dark { color:var(--orange); font-size:11px; letter-spacing:3px; text-transform:uppercase; }
+.intro h2 { font-size:clamp(38px,5vw,65px); font-weight:400; line-height:1.1; margin:25px 0; }
+.intro h2 em { font-family:Georgia,serif; }
+.intro-copy { font-size:16px; line-height:2; color:#646b62; }
+.photo-band { position:relative; height:520px; overflow:hidden; }
+.photo-band img { width:100%; height:100%; object-fit:cover; }
+.photo-caption { position:absolute; bottom:35px; left:9%; color:white; font-size:13px; letter-spacing:2px; text-transform:uppercase; text-shadow:0 2px 10px #000; }
+.program-preview { background:#e9e8dd; }
+.section-heading { display:flex; justify-content:space-between; align-items:end; gap:30px; margin-bottom:55px; }
+.section-heading h2 { font-size:clamp(38px,5vw,65px); font-weight:400; margin:15px 0 0; }
+.cards { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+.feature-card { padding:30px 24px; min-height:260px; background:var(--cream); transition:transform .3s, box-shadow .3s; border-radius:4px; }
+.feature-card:hover { transform:translateY(-8px); box-shadow:0 18px 35px rgba(36,75,61,.12); }
+.card-number { color:var(--orange); font-size:13px; margin-bottom:55px; }
+.feature-card h3 { font-size:23px; font-weight:400; margin-bottom:15px; }
+.feature-card p { color:#73776d; font-size:14px; line-height:1.8; }
+.quote-section { padding:130px 12%; text-align:center; background:var(--green); color:white; }
+.quote-section h2 { font-family:Georgia,serif; font-size:clamp(34px,5vw,62px); font-weight:400; line-height:1.3; }
+.quote-mark { font-size:55px; color:#d6a17d; }
+.cta-panel { padding:110px 9%; text-align:center; }
+.cta-panel h2 { font-size:clamp(38px,5vw,65px); font-weight:400; margin:20px 0; }
+.cta-panel p { color:#73776d; line-height:1.8; margin-bottom:30px; }
+.button-dark { display:inline-block; padding:16px 28px; background:var(--green); color:white; text-decoration:none; transition:.3s; }
+.button-dark:hover { background:var(--orange); }
+
+/* Появление блоков при прокрутке */
+.reveal { opacity:0; transform:translateY(28px); transition:opacity .8s ease, transform .8s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+@media (max-width:1000px) {
+    .hero-inner { grid-template-columns:1fr; padding-top:65px; gap:0; }
+    .hero { height:auto; min-height:1000px; }
+    .hero-copy { text-align:center; padding:0; }
+    .hero-copy p { margin-left:auto; margin-right:auto; }
+    .hero-hint { margin-top:20px; }
+    .island-stage { height:570px; }
+    .cards { grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width:600px) {
+    .hero { min-height:1050px; }
+    .hero-inner { width:94%; min-height:1050px; padding:55px 0 90px; }
+    .hero h1 { font-size:48px; letter-spacing:-2px; }
+    .hero-copy p { font-size:14px; }
+    .island-stage { height:520px; transform:scale(.92); transform-origin:top center; }
+    .island { width:78%; height:270px; }
+    .island-orbit { height:170px; }
+    .island-orbit.orbit-two { height:205px; }
+    .portal { width:145px; min-height:88px; padding:11px; border-radius:17px; }
+    .portal strong { font-size:14px; }
+    .portal span { font-size:10px; }
+    .portal-one { top:18px; left:0; }
+    .portal-two { top:25px; right:0; }
+    .portal-three { bottom:35px; left:0; }
+    .portal-four { bottom:25px; right:0; }
+    .hero-arrows { right:15px; bottom:16px; }
+    .hero-controls { left:25px; transform:none; bottom:32px; }
+    .intro { grid-template-columns:1fr; gap:25px; }
+    .section-pad { padding:75px 6%; }
+    .cards { grid-template-columns:1fr; }
+    .photo-band { height:350px; }
+    .section-heading { display:block; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+}
+</style>
+
+<section class="hero" id="top">
+    <div class="hero-stars"></div>
+    <div class="hero-inner">
+        <div class="hero-copy">
+            <div class="hero-kicker">Летний образовательный лагерь</div>
+            <h1>Дьогур —<br>путешествие<br><em>в лето!</em></h1>
+            <p>Учись. Твори. Развивайся. Будь с нами! Лето, наполненное открытиями, новыми впечатлениями и настоящей дружбой.</p>
+            <a href="{{ url_for('about') }}" class="hero-cta">Начать путешествие <span>➜</span></a>
+            <div class="hero-hint">↓ &nbsp; ПРОКРУТИТЕ ВНИЗ, ЧТОБЫ УЗНАТЬ БОЛЬШЕ</div>
+        </div>
+
+        <div class="island-stage" aria-label="Фотографии жизни лагеря">
+            <div class="island-glow"></div>
+            <div class="island-orbit"></div>
+            <div class="island-orbit orbit-two"></div>
+            <div class="island-base"></div>
+
+            <div class="island" id="campIsland">
+                <div class="island-slides">
+                    <div class="island-slide active"><img src="{{ url_for('static', filename='images/camp1.webp') }}" alt="Творческое занятие в лагере"></div>
+                    <div class="island-slide"><img src="{{ url_for('static', filename='images/camp2.webp') }}" alt="Летний праздник в лагере"></div>
+                    <div class="island-slide"><img src="{{ url_for('static', filename='images/camp3.webp') }}" alt="Отдых ребят на свежем воздухе"></div>
+                    <div class="island-slide"><img src="{{ url_for('static', filename='images/camp4.webp') }}" alt="Образовательное занятие"></div>
+                </div>
+                <div class="island-label" id="islandLabel">Моменты нашего лета</div>
+            </div>
+
+            <button class="portal portal-one active" data-slide="3" type="button">
+                <span class="portal-icon">⌕</span><strong>Исследование</strong><span>Открывать мир и узнавать новое</span>
+            </button>
+            <button class="portal portal-two" data-slide="0" type="button">
+                <span class="portal-icon">✳</span><strong>Творчество</strong><span>Создавать своё и вдохновляться</span>
+            </button>
+            <button class="portal portal-three" data-slide="2" type="button">
+                <span class="portal-icon">❋</span><strong>Природа</strong><span>Быть ближе к природе</span>
+            </button>
+            <button class="portal portal-four" data-slide="1" type="button">
+                <span class="portal-icon">✧</span><strong>Дружба</strong><span>Быть вместе и поддерживать друг друга</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="hero-controls" aria-label="Выбор фотографии">
+        <button class="active" data-dot="0" aria-label="Фотография 1"></button>
+        <button data-dot="1" aria-label="Фотография 2"></button>
+        <button data-dot="2" aria-label="Фотография 3"></button>
+        <button data-dot="3" aria-label="Фотография 4"></button>
+    </div>
+    <div class="hero-arrows">
+        <button class="camp-prev" type="button" aria-label="Предыдущее фото">‹</button>
+        <button class="camp-next" type="button" aria-label="Следующее фото">›</button>
+    </div>
+</section>
+
+{% set gallery_photos = [
+    {
+        'file': 'gallery1.jpg',
+        'alt': 'Ребята на улице',
+        'caption': 'Наш лагерь'
+    },
+    {
+        'file': 'gallery2.jpg',
+        'alt': 'Дети на природе',
+        'caption': 'Вместе на природе'
+    },
+    {
+        'file': 'gallery3.jpg',
+        'alt': 'Праздничное мероприятие',
+        'caption': 'Наши праздники'
+    },
+    {
+        'file': 'gallery4.jpg',
+        'alt': 'Общее занятие',
+        'caption': 'Интересные занятия'
+    },
+    {
+        'file': 'gallery5.jpg',
+        'alt': 'Ребята в помещении',
+        'caption': 'Наши встречи'
+    },
+    {
+        'file': 'gallery6.jpg',
+        'alt': 'Дети вместе',
+        'caption': 'Новые друзья'
+    },
+    {
+        'file': 'gallery7.jpg',
+        'alt': 'Совместная деятельность',
+        'caption': 'Учимся вместе'
+    },
+    {
+        'file': 'gallery8.jpg',
+        'alt': 'Групповое фото',
+        'caption': 'Наша команда'
+    },
+    {
+        'file': 'gallery9.jpg',
+        'alt': 'Творческое занятие',
+        'caption': 'Творчество'
+    },
+    {
+        'file': 'gallery10.jpg',
+        'alt': 'Совместное занятие',
+        'caption': 'Создаём вместе'
+    },
+    {
+        'file': 'gallery11.jpg',
+        'alt': 'Работа в группе',
+        'caption': 'Командная работа'
+    },
+    {
+        'file': 'gallery12.jpg',
+        'alt': 'Игры на свежем воздухе',
+        'caption': 'Активный отдых'
+    }
+] %}
+
+<section class="camp-story reveal" id="about-camp">
+    <div class="story-label">НЕМНОГО О НАС</div>
+    <div class="story-grid">
+        <h2>Место, где<br>лето становится<br><em>историей.</em></h2>
+        <div class="story-text">
+            <p>«Дьогур» — летний образовательный лагерь, где можно узнавать новое, пробовать себя в творчестве, проводить время на природе и находить друзей.</p>
+            <p>Каждый день — это возможность исследовать, создавать, общаться и открывать в себе что-то новое. Здесь важны любопытство, поддержка и радость совместных открытий.</p>
+        </div>
+    </div>
+</section>
+
+<section class="camp-gallery reveal" id="gallery">
+    <div class="gallery-heading">
+        <div>
+            <div class="story-label">ЖИЗНЬ ЛАГЕРЯ В КАДРАХ</div>
+            <h2>Наши моменты.</h2>
+        </div>
+        <p>Небольшие воспоминания о больших летних днях.</p>
+    </div>
+
+    <div class="gallery-grid">
+        {% for photo in gallery_photos %}
+        <button class="gallery-card" type="button"
+        data-full="{{ url_for('static', filename='images/' ~ photo.file) }}"
+                data-caption="{{ photo.caption }}"
+                aria-label="Открыть фото: {{ photo.caption }}">
+            <img src="{{ url_for('static', filename='images/' ~ photo.file) }}"
+                 alt="{{ photo.alt }}" loading="lazy">
+            <span class="gallery-card-caption">{{ photo.caption }}</span>
+            <span class="gallery-zoom" aria-hidden="true">↗</span>
+        </button>
+        {% endfor %}
+    </div>
+</section>
+
+<div class="gallery-lightbox" id="galleryLightbox" aria-hidden="true">
+    <button class="lightbox-close" type="button" aria-label="Закрыть">×</button>
+    <button class="lightbox-prev" type="button" aria-label="Предыдущее фото">‹</button>
+    <figure>
+        <img src="" alt="" id="lightboxImage">
+        <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+    <button class="lightbox-next" type="button" aria-label="Следующее фото">›</button>
+</div>
+<style>
+/* Единая цветовая гамма для новых блоков под главным слайдером */
+.camp-story {
+    padding: 105px 9% 95px;
+    background: linear-gradient(125deg, #102f3b 0%, #14535a 52%, #163e46 100%);
+    color: #ffffff;
+}
+.story-label {
+    color: #b8e8d9;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+.story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9%;
+    align-items: center;
+    max-width: 1250px;
+    margin: 25px auto 0;
+}
+.story-grid h2 {
+    margin: 0;
+    font-size: clamp(40px, 5.2vw, 68px);
+    line-height: 1.08;
+    font-weight: 500;
+    letter-spacing: -2px;
+    color: #ffffff;
+}
+.story-grid h2 em {
+    color: #b5f0d9;
+    font-family: Georgia, serif;
+    font-weight: 400;
+}
+.story-text {
+    max-width: 540px;
+    color: rgba(255, 255, 255, .82);
+    font-size: 16px;
+    line-height: 1.9;
+}
+.story-text p { margin: 0 0 18px; }
+
+.camp-gallery {
+    padding: 90px 9% 115px;
+    background: linear-gradient(125deg, #102f3b 0%, #14535a 52%, #163e46 100%);
+    color: #ffffff;
+}
+.gallery-heading {
+    max-width: 1250px;
+    margin: 0 auto 38px;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 30px;
+}
+.gallery-heading h2 {
+    margin: 14px 0 0;
+    font-size: clamp(38px, 5vw, 62px);
+    font-weight: 500;
+    letter-spacing: -2px;
+    color: #ffffff;
+}
+.gallery-heading > p {
+    max-width: 300px;
+    margin: 0 0 8px;
+    color: rgba(255, 255, 255, .78);
+    line-height: 1.7;
+}
+.gallery-grid {
+    max-width: 1250px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+.gallery-card {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 340px;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 18px;
+    background: #b9d2c8;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .35);
+}
+.gallery-card img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform .5s ease;
+}
+.gallery-card:hover img { transform: scale(1.06); }
+.gallery-card::after {
+    content: "";
+    position: absolute;
+    inset: 35% 0 0;
+    background: linear-gradient(transparent, rgba(12, 43, 40, .72));
+}
+.gallery-card-caption {
+    position: absolute;
+    z-index: 1;
+    left: 22px;
+    bottom: 20px;
+    color: white;
+    font-size: 17px;
+    font-weight: 600;
+}
+.gallery-zoom {
+    position: absolute;
+    z-index: 1;
+    top: 16px;
+    right: 16px;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    color: #173f3d;
+    background: rgba(255,255,255,.9);
+    font-size: 20px;
+}
+.gallery-lightbox {
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    padding: 35px;
+    background: rgba(7, 25, 27, .92);
+}
+.gallery-lightbox.open { display: flex; }
+.gallery-lightbox figure {
+    max-width: min(1000px, 78vw);
+    max-height: 85vh;
+    margin: 0;
+    text-align: center;
+}
+.gallery-lightbox figure img {
+    display: block;
+    max-width: 100%;
+    max-height: 78vh;
+    object-fit: contain;
+    border-radius: 12px;
+}
+.gallery-lightbox figcaption {
+    margin-top: 12px;
+    color: white;
+    font-size: 15px;
+}
+.lightbox-close, .lightbox-prev, .lightbox-next {
+    border: 1px solid rgba(255,255,255,.55);
+    color: white;
+    background: rgba(255,255,255,.12);
+    cursor: pointer;
+}
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    font-size: 30px;
+}
+.lightbox-prev, .lightbox-next {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    font-size: 28px;
+}
+@media (max-width: 850px) {
+    .story-grid { grid-template-columns: 1fr; gap: 25px; }
+    .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gallery-card { height: 290px; }
+}
+@media (max-width: 560px) {
+    .camp-story, .camp-gallery { padding: 70px 6%; }
+    .gallery-heading { display: block; }
+    .gallery-heading > p { margin-top: 15px; }
+    .gallery-grid { grid-template-columns: 1fr; gap: 16px; }
+    .gallery-card { height: 300px; }
+    .gallery-lightbox { padding: 15px; gap: 8px; }
+    .gallery-lightbox figure { max-width: calc(100vw - 100px); }
+    .lightbox-prev, .lightbox-next { flex-basis: 34px; width: 34px; height: 34px; }
+}
+
+/* ===== ШАПКА И ПОДВАЛ В ЦВЕТ СЛАЙДЕРА ===== */
+html, body {
+    background: #102f3b !important;
+}
+header, .header, .site-header, .navbar, #header, .top-header {
+    background: linear-gradient(125deg, #102f3b 0%, #14535a 52%, #163e46 100%) !important;
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.15) !important;
+}
+header *, .header *, .site-header *, .navbar *, #header * {
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.65) !important;
+}
+header small, .header small, .site-header small,
+header .subtitle, .header .subtitle {
+    color: rgba(255, 255, 255, 0.72) !important;
+}
+header a, .header a, .site-header a, .navbar a {
+    background: transparent !important;
+}
+header a:hover, .header a:hover, .site-header a:hover, .navbar a:hover {
+    background: rgba(255, 255, 255, 0.14) !important;
+}
+footer, .footer, .site-footer, #footer, .bottom-footer {
+    background: linear-gradient(125deg, #102f3b 0%, #14535a 52%, #163e46 100%) !important;
+    color: #ffffff !important;
+    margin-top: 0 !important;
+    border-color: rgba(255, 255, 255, 0.15) !important;
+}
+footer *, .footer *, .site-footer *, #footer * {
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.45) !important;
+}
+footer small, .footer small, .site-footer small {
+    color: rgba(255, 255, 255, 0.65) !important;
+}
+main, .main, #main, .page-wrapper {
+    background: transparent !important;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const slides = Array.from(document.querySelectorAll('.island-slide'));
+    const dots = Array.from(document.querySelectorAll('[data-dot]'));
+    const portals = Array.from(document.querySelectorAll('.portal'));
+    const prev = document.querySelector('.camp-prev');
+    const next = document.querySelector('.camp-next');
+    const island = document.getElementById('campIsland');
+    const label = document.getElementById('islandLabel');
+
+    if (slides.length) {
+        let current = 0;
+        let timer = null;
+        const labels = [
+            'Моменты нашего лета',
+            'Праздники и впечатления',
+            'Друзья и приключения',
+            'Учимся и открываем новое'
+        ];
+
+        function showSlide(index) {
+            current = (index + slides.length) % slides.length;
+            slides.forEach((slide, i) => slide.classList.toggle('active', i === current));
+            dots.forEach((dot, i) => dot.classList.toggle('active', i === current));
+            if (label) label.textContent = labels[current];
+        }
+
+        function restartTimer() {
+            clearInterval(timer);
+            timer = setInterval(() => showSlide(current + 1), 5500);
+        }
+
+        if (next) next.addEventListener('click', () => { showSlide(current + 1); restartTimer(); });
+        if (prev) prev.addEventListener('click', () => { showSlide(current - 1); restartTimer(); });
+        dots.forEach(dot => dot.addEventListener('click', () => {
+            showSlide(Number(dot.dataset.dot)); restartTimer();
+        }));
+        portals.forEach(portal => portal.addEventListener('click', () => {
+            const target = Number(portal.dataset.slide);
+            showSlide(target);
+            portals.forEach(item => item.classList.toggle('active', item === portal));
+            restartTimer();
+        }));
+        restartTimer();
+    }
+
+    // Лёгкий наклон острова вслед за курсором — только на устройствах с мышью.
+    if (island && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        const stage = island.closest('.island-stage');
+        stage.addEventListener('mousemove', event => {
+            const rect = stage.getBoundingClientRect();
+            const x = (event.clientX - rect.left) / rect.width - 0.5;
+            const y = (event.clientY - rect.top) / rect.height - 0.5;
+            island.style.setProperty('--tilt-x', (y * -5) + 'deg');
+            island.style.setProperty('--tilt-y', (x * 7) + 'deg');
+        });
+        stage.addEventListener('mouseleave', () => {
+            island.style.setProperty('--tilt-x', '0deg');
+            island.style.setProperty('--tilt-y', '0deg');
+        });
+    }
+
+    // Галерея: открытие фото, перелистывание и закрытие.
+    const galleryCards = Array.from(document.querySelectorAll('.gallery-card'));
+    const lightbox = document.getElementById('galleryLightbox');
+    const lightboxImage = document.getElementById('lightboxImage');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    let galleryIndex = 0;
+
+    function showGalleryPhoto(index) {
+        if (!galleryCards.length || !lightbox) return;
+        galleryIndex = (index + galleryCards.length) % galleryCards.length;
+        const card = galleryCards[galleryIndex];
+        lightboxImage.src = card.dataset.full;
+        lightboxImage.alt = card.querySelector('img').alt;
+        lightboxCaption.textContent = card.dataset.caption || '';
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeGallery() {
+        if (!lightbox) return;
+        lightbox.classList.remove('open');
+        lightbox.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    }
+
+    galleryCards.forEach((card, index) => {
+        card.addEventListener('click', () => showGalleryPhoto(index));
+    });
+
+    if (lightbox) {
+        lightbox.querySelector('.lightbox-close').addEventListener('click', closeGallery);
+        lightbox.querySelector('.lightbox-prev').addEventListener('click', () => showGalleryPhoto(galleryIndex - 1));
+        lightbox.querySelector('.lightbox-next').addEventListener('click', () => showGalleryPhoto(galleryIndex + 1));
+        lightbox.addEventListener('click', event => {
+            if (event.target === lightbox) closeGallery();
+        });
+        document.addEventListener('keydown', event => {
+            if (!lightbox.classList.contains('open')) return;
+            if (event.key === 'Escape') closeGallery();
+            if (event.key === 'ArrowLeft') showGalleryPhoto(galleryIndex - 1);
+            if (event.key === 'ArrowRight') showGalleryPhoto(galleryIndex + 1);
+        });
+    }
+
+    // Плавное появление секций при прокрутке.
+    const revealItems = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        revealItems.forEach(item => observer.observe(item));
+    } else {
+        revealItems.forEach(item => item.classList.add('visible'));
+    }
+});
+</script>
+
+{% endblock %}
