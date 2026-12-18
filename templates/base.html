@@ -35,7 +35,6 @@
   <nav class="main-nav">
     <a class="{{ 'active' if page == 'about' else '' }}" href="{{ url_for('about') }}">О лагере</a>
     <a class="{{ 'active' if page == 'program' else '' }}" href="{{ url_for('program') }}">Программа</a>
-    <a class="{{ 'active' if page == 'journal' else '' }}" href="{{ url_for('journal') }}">Журнал</a>
     <a class="{{ 'active' if page == 'contacts' else '' }}" href="{{ url_for('contacts') }}">Контакты</a>
   </nav>
   <a class="header-cta" href="{{ url_for('apply') }}">Подать заявку <span>↗</span></a>
