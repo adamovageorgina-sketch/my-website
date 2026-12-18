@@ -9,6 +9,24 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>
+    @media (max-width: 850px) {
+      .main-nav {
+        background: #124b52 !important;
+        border-bottom: 1px solid rgba(255, 255, 255, .15) !important;
+      }
+      .main-nav a {
+        color: #ffffff !important;
+      }
+      .main-nav a:hover,
+      .main-nav a.active {
+        color: #d66a43 !important;
+      }
+    }
+    .footer-top {
+      display: none !important;
+    }
+  </style>
 </head>
 <body>
 <header class="site-header">
@@ -29,12 +47,11 @@
 {% block content %}{% endblock %}
 </main>
 <footer class="footer">
-  <div class="footer-top">
-    <a class="brand brand-light" href="{{ url_for('home') }}"><span class="brand-mark">Д.</span><span>ДЬОГУР<small>ЛЕТНИЙ ОБРАЗОВАТЕЛЬНЫЙ ЛАГЕРЬ</small></span></a>
-    <p>Лето, которое становится<br>частью твоей истории.</p>
-    <a class="footer-link" href="{{ url_for('apply') }}">Стать частью лагеря ↗</a>
+  <div class="footer-bottom">
+    <span>© 2026 Дьогур</span>
+    <span>Создано для больших открытий</span>
+    <a href="{{ url_for('staff_login') }}">Для команды</a>
   </div>
-  <div class="footer-bottom"><span>© 2026 Дьогур</span><span>Создано для больших открытий</span><a href="{{ url_for('staff_login') }}">Для команды</a></div>
 </footer>
 <script>
 document.querySelectorAll('.main-nav a').forEach(a => a.addEventListener('click', () => document.body.classList.remove('menu-open')));
